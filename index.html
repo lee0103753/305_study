@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>이소영 | AI 전문 퍼블리셔</title>
+    <meta name="description" content="웹디자인 능력에 바이브 코딩을 접목시킨 새로운 AI 전문 퍼블리셔, 이소영의 명함 페이지" />
+    <style>
+        /* ===== 기본 변수 및 초기화 ===== */
+        :root {
+            --pink-light: #ffd6ec;
+            --pink: #ff9fd6;
+            --pink-hot: #ff5fb7;
+            --lavender-light: #e4d4ff;
+            --lavender: #c3a6ff;
+            --lavender-deep: #8f6cf0;
+            --ink: #43235c;
+            --ink-soft: #6e4e89;
+            --white-glass: rgba(255, 255, 255, 0.68);
+            --radius: 28px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+            color: var(--ink);
+            overflow-x: hidden;
+            position: relative;
+            /* Y2K 핑크 & 라벤더 그라데이션 배경 */
+            background: linear-gradient(135deg,
+                    #ffd6ec 0%,
+                    #ffb8e1 25%,
+                    #e6c6ff 50%,
+                    #c9b2ff 75%,
+                    #ffc4e6 100%);
+            background-size: 300% 300%;
+            animation: bgFlow 14s ease-in-out infinite;
+        }
+
+        @keyframes bgFlow {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Y2K 감성 도트 패턴 */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.58) 1.5px, transparent 1.6px),
+                radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.6px);
+            background-size: 22px 22px;
+            background-position: 0 0, 11px 11px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 몽글몽글 떠다니는 빛 덩어리 */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.72;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .blob.b1 {
+            width: 320px;
+            height: 320px;
+            background: #ff8fd0;
+            top: -80px;
+            left: -80px;
+        }
+
+        .blob.b2 {
+            width: 360px;
+            height: 360px;
+            background: #b99cff;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -4s;
+        }
+
+        .blob.b3 {
+            width: 220px;
+            height: 220px;
+            background: #ffffff;
+            top: 38%;
+            left: 58%;
+            opacity: 0.45;
+            animation-delay: -8s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(26px, -18px) scale(1.07);
+            }
+        }
+
+        /* 배경 반짝이 별 */
+        .deco-star {
+            position: fixed;
+            color: #ffffff;
+            text-shadow: 0 0 10px #ffffff, 0 0 20px var(--pink);
+            pointer-events: none;
+            z-index: 1;
+            animation: twinkle 3.2s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.35;
+                transform: scale(0.82) rotate(0deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.18) rotate(18deg);
+            }
+        }
+
+        /* ===== 메인 명함 카드 ===== */
+        .card-wrap {
+            position: relative;
+            z-index: 2;
+            width: min(420px, 100%);
+            padding: 3px;
+            border-radius: var(--radius);
+            /* 크롬 메탈릭 테두리 */
+            background: linear-gradient(135deg,
+                    #ffffff,
+                    #f3d9ff 20%,
+                    #ffb3e0 40%,
+                    #ffffff 55%,
+                    #cbb6ff 78%,
+                    #ffffff);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.7),
+                0 0 42px rgba(255, 143, 208, 0.55),
+                0 22px 52px rgba(120, 70, 180, 0.24);
+            transition: transform 0.22s ease-out;
+            transform-style: preserve-3d;
+            animation: cardIn 0.85s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(26px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card {
+            border-radius: calc(var(--radius) - 3px);
+            background: var(--white-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            overflow: hidden;
+        }
+
+        /* Y2K 미니 창 상단 바 */
+        .titlebar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 16px;
+            background: linear-gradient(90deg, var(--lavender), var(--pink));
+            color: #ffffff;
+            font-size: 0.84rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            text-shadow: 0 1px 2px rgba(105, 50, 140, 0.38);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+        }
+
+        .titlebar-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .titlebar .controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .win-btn {
+            width: 20px;
+            height: 20px;
+            border: none;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            background: linear-gradient(180deg, #ffffff, #f1e3ff);
+            color: var(--lavender-deep);
+            font-size: 0.68rem;
+            font-weight: 800;
+            box-shadow: inset 0 -1px 0 rgba(143, 108, 240, 0.35);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .win-btn:active {
+            transform: scale(0.9);
+        }
+
+        .card-body {
+            padding: 32px 26px 28px;
+            text-align: center;
+        }
+
+        /* 젤리 글로시 프로필 아바타 */
+        .avatar {
+            position: relative;
+            width: 102px;
+            height: 102px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            background:
+                radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.95) 0 11%, transparent 32%),
+                linear-gradient(135deg, var(--pink-hot), var(--lavender-deep));
+            box-shadow:
+                0 0 0 4px #ffffff,
+                0 0 0 7px rgba(255, 159, 214, 0.6),
+                0 12px 28px rgba(143, 108, 240, 0.42);
+            text-shadow: 0 2px 6px rgba(80, 30, 120, 0.35);
+            user-select: none;
+        }
+
+        .avatar::after {
+            content: "✦";
+            position: absolute;
+            top: -6px;
+            right: -4px;
+            font-size: 1.35rem;
+            color: #ffffff;
+            text-shadow: 0 0 8px var(--pink-hot), 0 0 16px var(--lavender-deep);
+            animation: twinkle 2.4s ease-in-out infinite;
+        }
+
+        /* 이름 및 직함 */
+        .role-pill {
+            display: inline-block;
+            padding: 5px 13px;
+            margin-bottom: 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--lavender-deep);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(242, 229, 255, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 3px 10px rgba(143, 108, 240, 0.16);
+        }
+
+        .name {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .bio {
+            font-size: 0.96rem;
+            line-height: 1.65;
+            color: var(--ink-soft);
+            word-break: keep-all;
+            margin-bottom: 24px;
+        }
+
+        /* 구분선 */
+        .divider {
+            height: 1px;
+            border: none;
+            margin: 0 auto 20px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(195, 166, 255, 0.75),
+                    rgba(255, 159, 214, 0.85),
+                    transparent);
+        }
+
+        /* 관심 분야 섹션 */
+        .section-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ink-soft);
+            margin-bottom: 11px;
+            letter-spacing: 0.04em;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 9px;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 228, 244, 0.88));
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 4px 12px rgba(255, 118, 193, 0.18),
+                inset 0 1px 0 #ffffff;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .tag:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 6px 16px rgba(143, 108, 240, 0.25),
+                inset 0 1px 0 #ffffff;
+        }
+
+        /* 연락처 박스 */
+        .contact-box {
+            padding: 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.62);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 1px 4px rgba(195, 166, 255, 0.22);
+        }
+
+        .email-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--pink-hot), var(--lavender-deep));
+            box-shadow:
+                0 6px 16px rgba(143, 108, 240, 0.34),
+                inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            color: var(--ink);
+            background: linear-gradient(180deg, #ffffff, #f3e8ff);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 12px rgba(143, 108, 240, 0.15);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(143, 108, 240, 0.22);
+        }
+
+        /* 복사 완료 토스트 알림 */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translate(-50%, 16px);
+            padding: 11px 20px;
+            border-radius: 999px;
+            background: rgba(67, 35, 92, 0.92);
+            color: #ffffff;
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: 0 10px 26px rgba(67, 35, 92, 0.32);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 20;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* 클릭 시 튀어오르는 반짝이 파티클 */
+        .sparkle-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 30;
+            font-size: 1rem;
+            color: #ffffff;
+            text-shadow: 0 0 8px var(--pink-hot), 0 0 14px var(--lavender-deep);
+            animation: burst 0.7s ease-out forwards;
+        }
+
+        @keyframes burst {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.6);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(25deg);
+            }
+        }
+
+        /* 모바일 최적화 */
+        @media (max-width: 480px) {
+            body {
+                padding: 18px 14px;
+            }
+
+            .card-body {
+                padding: 26px 20px 22px;
+            }
+
+            .avatar {
+                width: 90px;
+                height: 90px;
+                font-size: 1.55rem;
+            }
+
+            .name {
+                font-size: 1.75rem;
+            }
+
+            .bio {
+                font-size: 0.92rem;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 배경 장식 빛 & 반짝이 -->
+    <div class="blob b1" aria-hidden="true"></div>
+    <div class="blob b2" aria-hidden="true"></div>
+    <div class="blob b3" aria-hidden="true"></div>
+
+    <span class="deco-star" style="top: 12%; left: 14%; font-size: 1.2rem;" aria-hidden="true">✦</span>
+    <span class="deco-star" style="top: 20%; right: 16%; font-size: 1.5rem; animation-delay: 0.8s;"
+        aria-hidden="true">✧</span>
+    <span class="deco-star" style="bottom: 18%; left: 18%; font-size: 1.4rem; animation-delay: 1.4s;"
+        aria-hidden="true">✧</span>
+    <span class="deco-star" style="bottom: 14%; right: 14%; font-size: 1.1rem; animation-delay: 2s;"
+        aria-hidden="true">✦</span>
+
+    <!-- 가운데 명함 카드 -->
+    <main class="card-wrap" id="cardWrap">
+        <section class="card" aria-label="이소영 명함">
+            <header class="titlebar">
+                <div class="titlebar-label">
+                    <span>♥</span>
+                    <span>이소영 · 프로필 카드</span>
+                </div>
+                <div class="controls">
+                    <button type="button" class="win-btn" id="sparkleBtn" aria-label="반짝이 효과">✦</button>
+                    <span class="win-btn" aria-hidden="true">—</span>
+                    <span class="win-btn" aria-hidden="true">□</span>
+                </div>
+            </header>
+
+            <div class="card-body">
+                <div class="avatar" aria-hidden="true">소영</div>
+
+                <span class="role-pill">AI 전문 퍼블리셔</span>
+                <h1 class="name">이소영</h1>
+                <p class="bio">
+                    웹디자인 능력에 바이브 코딩을 접목시킨<br />
+                    새로운 AI 전문 퍼블리셔
+                </p>
+
+                <hr class="divider" />
+
+                <p class="section-label">관심 분야</p>
+                <div class="tags" aria-label="관심 분야">
+                    <span class="tag"># UIUX</span>
+                    <span class="tag"># AI</span>
+                    <span class="tag"># 웹디자인</span>
+                </div>
+
+                <div class="contact-box">
+                    <p class="section-label" style="margin-bottom: 6px;">연락처</p>
+                    <p class="email-text" id="emailText">lee0103753@gmail.com</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="mailto:lee0103753@gmail.com">
+                            ✉ 이메일 보내기
+                        </a>
+                        <button type="button" class="btn btn-secondary" id="copyBtn">
+                            ❐ 주소 복사하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        이메일 주소가 복사되었습니다!
+    </div>
+
+    <script>
+        (function () {
+            const cardWrap = document.getElementById("cardWrap");
+            const copyBtn = document.getElementById("copyBtn");
+            const sparkleBtn = document.getElementById("sparkleBtn");
+            const toast = document.getElementById("toast");
+            const email = "lee0103753@gmail.com";
+            let toastTimer = null;
+
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove("show");
+                }, 2200);
+            }
+
+            // 이메일 복사 기능 (클립보드 API + 폴백)
+            copyBtn.addEventListener("click", async () => {
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(email);
+                    } else {
+                        const tempInput = document.createElement("input");
+                        tempInput.value = email;
+                        document.body.appendChild(tempInput);
+                        tempInput.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(tempInput);
+                    }
+                    showToast("이메일 주소가 복사되었습니다!");
+                } catch (err) {
+                    showToast("복사에 실패했습니다. 직접 선택해 주세요.");
+                }
+            });
+
+            // Y2K 반짝이 파티클 효과
+            function spawnSparkles(x, y) {
+                const symbols = ["✦", "✧", "♥", "★"];
+                for (let i = 0; i < 6; i++) {
+                    const el = document.createElement("span");
+                    el.className = "sparkle-burst";
+                    el.textContent = symbols[i % symbols.length];
+                    const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4 - 0.2);
+                    const dist = 28 + Math.random() * 26;
+                    el.style.left = x + "px";
+                    el.style.top = y + "px";
+                    el.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+                    el.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 700);
+                }
+            }
+
+            sparkleBtn.addEventListener("click", (e) => {
+                const rect = sparkleBtn.getBoundingClientRect();
+                spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            });
+
+            // 데스크톱 마우스 움직임에 따른 은은한 3D 틸트
+            const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+            const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            if (isFinePointer && !prefersReduced) {
+                cardWrap.addEventListener("mousemove", (e) => {
+                    const rect = cardWrap.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    cardWrap.style.transform =
+                        `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+                });
+
+                cardWrap.addEventListener("mouseleave", () => {
+                    cardWrap.style.transform = "";
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
